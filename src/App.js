@@ -5,21 +5,22 @@ import mee from "./assets/meee.jpg";
 /*  Hooks & helpers                                                    */
 /* ------------------------------------------------------------------ */
 
-const useInView = (options = {}) => {
+const useInView = () => {
   const [ref, setRef] = useState();
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (!ref) return;
+    if (!ref || inView) return;
 
+    // Low threshold: on phones a tall section never has 20% on screen at once.
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.2, ...options }
+      ([entry]) => entry.isIntersecting && setInView(true),
+      { threshold: 0.05 }
     );
 
     observer.observe(ref);
     return () => observer.disconnect();
-  }, [ref, options]);
+  }, [ref, inView]);
 
   return [setRef, inView];
 };
@@ -71,26 +72,11 @@ const SectionLabel = ({ children, color = "bg-brutal-yellow" }) => (
   </span>
 );
 
-const SkillBar = ({ label, level, inView, delay = 0, color }) => (
-  <div>
-    <div className="flex justify-between font-mono text-sm font-bold uppercase mb-2">
-      <span>{label}</span>
-      <span>{level}%</span>
-    </div>
-    <div className="h-7 bg-white border-3 border-black">
-      <div
-        className={`h-full border-r-3 border-black ${color} transition-all duration-1000 ease-out`}
-        style={{ width: inView ? `${level}%` : "0%", transitionDelay: `${delay}ms` }}
-      />
-    </div>
-  </div>
-);
-
 /* ------------------------------------------------------------------ */
 /*  Navbar                                                            */
 /* ------------------------------------------------------------------ */
 
-const NAV_LINKS = ["Home", "About", "Skills", "Work", "Contact"];
+const NAV_LINKS = ["Home", "About", "Experience", "Skills", "Work", "Contact"];
 
 const Navbar = () => {
   const [nav, setNav] = useState(false);
@@ -112,12 +98,12 @@ const Navbar = () => {
               CE
             </span>
             <span className="font-display text-base sm:text-xl uppercase tracking-tight">
-              Cheikh Ebeoumar
+              Cheikh Ebe Oumar
             </span>
           </button>
 
           {/* Desktop menu */}
-          <nav className="hidden md:flex items-center gap-3">
+          <nav className="hidden lg:flex items-center gap-3">
             {NAV_LINKS.map((item) => (
               <button
                 key={item}
@@ -133,7 +119,7 @@ const Navbar = () => {
           <button
             onClick={() => setNav(!nav)}
             aria-label="Toggle menu"
-            className="md:hidden w-11 h-11 bg-brutal-pink border-3 border-black shadow-brutal-sm flex items-center justify-center"
+            className="lg:hidden w-11 h-11 bg-brutal-pink border-3 border-black shadow-brutal-sm flex items-center justify-center"
           >
             {!nav ? (
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -150,7 +136,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {nav && (
-        <div className="md:hidden bg-brutal-yellow border-b-4 border-black">
+        <div className="lg:hidden bg-brutal-yellow border-b-4 border-black">
           <nav className="flex flex-col p-4 gap-3">
             {NAV_LINKS.map((item) => (
               <button
@@ -166,11 +152,11 @@ const Navbar = () => {
       )}
 
       {/* Floating social rail (desktop) */}
-      <div className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 flex-col z-40">
+      <div className="hidden xl:flex fixed left-0 top-1/2 -translate-y-1/2 flex-col z-40">
         {[
           { label: "IN", href: "https://www.linkedin.com/in/cheikhebeoumar", color: "bg-brutal-blue" },
           { label: "GH", href: "https://github.com/CheikhEbeoumar", color: "bg-black" },
-          { label: "@", href: "mailto:cheikhbeoumar@yandex.ru", color: "bg-brutal-red" },
+          { label: "@", href: "mailto:cheikhbeoumar@gmail.com", color: "bg-brutal-red" },
         ].map((s) => (
           <a
             key={s.label}
@@ -222,7 +208,7 @@ const Home = () => {
         <div className="hidden md:block absolute top-32 right-16 w-28 h-28 bg-brutal-pink border-4 border-black shadow-brutal-lg rotate-12 animate-float" />
         <div className="hidden md:block absolute bottom-28 right-40 w-20 h-20 bg-brutal-cyan border-4 border-black shadow-brutal rotate-45 animate-float" style={{ animationDelay: "1s" }} />
         <div className="hidden lg:block absolute bottom-40 right-10 w-16 h-16 rounded-full bg-brutal-lime border-4 border-black animate-spin-slow" />
-        <div className="hidden lg:block absolute top-40 left-8 w-10 h-10 bg-black rotate-45" />
+        <div className="hidden xl:block absolute top-40 left-8 w-10 h-10 bg-black rotate-45" />
 
         <div className="max-w-6xl mx-auto px-4 w-full py-16">
           <div
@@ -234,7 +220,7 @@ const Home = () => {
           <h1 className="font-display uppercase leading-[0.92] text-5xl sm:text-7xl lg:text-8xl text-black">
             <span className="block">Cheikh</span>
             <span className="inline-block bg-black text-brutal-yellow px-4 py-1 -rotate-1 mt-2">
-              Ebeoumar
+              Ebe Oumar
             </span>
           </h1>
 
@@ -246,9 +232,10 @@ const Home = () => {
           </h2>
 
           <p className="mt-6 max-w-2xl text-base sm:text-lg font-medium leading-relaxed">
-            Full-Stack Developer with 2+ years of experience building modern web
-            applications with Python, Django, React, and MongoDB. Currently
-            pursuing a Master's in Software Engineering at ITMO University.
+            Software Engineer &amp; IT Project Manager building web platforms for
+            government and public-health institutions in Mauritania with Python,
+            Django, React, and Next.js. MSc candidate in Computer Software
+            Engineering at ITMO University.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
@@ -277,8 +264,10 @@ const Home = () => {
           "DJANGO",
           "REACT",
           "NEXT.JS",
-          "MONGODB",
+          "REST APIS",
+          "POSTGRESQL",
           "DOCKER",
+          "AGILE / SCRUM",
           "FULL-STACK",
         ]}
       />
@@ -318,27 +307,27 @@ const About = () => {
                   aboutInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                <span className="font-display">01.</span> I'm a passionate
-                Full-Stack Developer pursuing a Master's in Software Engineering
-                at ITMO University in Saint Petersburg.
+                <span className="font-display">01.</span> I'm a Full-Stack
+                Software Engineer and IT Project Manager, and an MSc candidate in
+                Computer Software Engineering at ITMO University.
               </p>
               <p
                 className={`brutal-card p-5 transition-all duration-700 delay-150 ${
                   aboutInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                <span className="font-display">02.</span> I specialize in scalable
-                solutions with Python, Django, React &amp; MongoDB — improving data
-                processing efficiency by 30% and serving 100+ daily users.
+                <span className="font-display">02.</span> I design, develop
+                and deploy platforms for government and public-health institutions
+                in Mauritania, using Python, Django, React, Next.js &amp; REST APIs.
               </p>
               <p
                 className={`brutal-card p-5 transition-all duration-700 delay-300 ${
                   aboutInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                <span className="font-display">03.</span> I love solving complex
-                problems, researching new technologies, and designing software that
-                improves people's lives.
+                <span className="font-display">03.</span> I cover the whole
+                lifecycle in Agile/Scrum teams: requirements, database
+                architecture, deployment, user training and technical support.
               </p>
             </div>
 
@@ -370,7 +359,7 @@ const About = () => {
               <div className="absolute inset-0 bg-brutal-pink border-3 border-black translate-x-4 translate-y-4" />
               <img
                 src={mee}
-                alt="Cheikh Ebeoumar"
+                alt="Cheikh Ebe Oumar"
                 className="relative w-72 sm:w-80 lg:w-96 border-3 border-black object-cover"
               />
               <div className="absolute -top-5 -left-5 bg-brutal-yellow border-3 border-black shadow-brutal-sm px-4 py-2 font-display uppercase text-sm rotate-[-6deg]">
@@ -385,43 +374,186 @@ const About = () => {
 };
 
 /* ------------------------------------------------------------------ */
+/*  Experience                                                        */
+/* ------------------------------------------------------------------ */
+
+const EXPERIENCE = [
+  {
+    role: "Software Engineer & IT Project Manager",
+    type: "Contract",
+    company: "PEV Mauritania — Expanded Programme on Immunization",
+    period: "Jan 2025 — Mar 2025",
+    location: "Nouakchott",
+    color: "bg-brutal-yellow",
+    points: [
+      "Directed end-to-end delivery of the PAO/PAA platform: sprint tasks, milestones and coordination with public-health stakeholders.",
+      "Built full-stack features supporting national immunization planning.",
+      "Designed operational dashboards and automated reports for program monitoring.",
+      "Led production deployment, maintenance, user training and technical support.",
+    ],
+  },
+  {
+    role: "Software Engineer & IT Project Manager",
+    type: "Contract",
+    company: "INRSP — National Institute of Public Health Research",
+    period: "Aug 2024 — Jan 2025",
+    location: "Nouakchott",
+    color: "bg-brutal-cyan",
+    points: [
+      "Managed the Yellow Fever Vaccination Management Platform, aligning deliverables with institutional requirements.",
+      "Built and maintained backend and frontend modules and resolved production bugs.",
+      "Created dashboards and reporting tools for vaccination tracking and oversight.",
+      "Handled deployment, end-user training and post-launch support.",
+    ],
+  },
+  {
+    role: "Full-Stack Developer",
+    type: "Part-time",
+    company: "IBTIKAR Technologies",
+    period: "Feb 2024 — Jul 2024",
+    location: "Remote",
+    color: "bg-brutal-pink",
+    points: [
+      "Developed and launched the public web portal for ANRPTS, the national population register agency.",
+      "Integrated the national eVisa platform into the ANRPTS web infrastructure.",
+    ],
+  },
+  {
+    role: "Software Developer",
+    company: "IBTIKAR Technologies",
+    period: "Feb 2023 — Feb 2024",
+    location: "Nouakchott",
+    color: "bg-brutal-lime",
+    points: [
+      "Architected and built a complaints-management system for the General Social Registry to streamline citizen case tracking.",
+      "Worked with the engineering team on frontend architecture, UI and features.",
+    ],
+  },
+  {
+    role: "Web Developer Intern",
+    company: "SMART MS SA",
+    period: "Jul 2022 — Aug 2022",
+    location: "Nouakchott",
+    color: "bg-brutal-orange",
+    points: [
+      "Developed a clinic-management web application with Django and Bootstrap, supporting 100+ daily active users.",
+    ],
+  },
+];
+
+const Experience = () => {
+  const [expRef, expInView] = useInView();
+
+  return (
+    <section id="experience" className="w-full bg-brutal-pink bg-grid border-t-4 border-black py-24">
+      <div className="max-w-6xl mx-auto px-4" ref={expRef}>
+        <div className="text-center mb-14">
+          <SectionLabel>Experience</SectionLabel>
+          <h2 className="font-display uppercase text-4xl sm:text-5xl lg:text-6xl mt-6">
+            Where I've <span className="bg-black text-brutal-yellow px-3 inline-block -rotate-1">Worked</span>
+          </h2>
+        </div>
+
+        <div className="space-y-8">
+          {EXPERIENCE.map((job, index) => (
+            <article
+              key={job.period}
+              className={`brutal-card grid lg:grid-cols-[16rem_1fr] transition-all duration-700 ${
+                expInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+              }`}
+              style={{ transitionDelay: `${index * 120}ms` }}
+            >
+              <div
+                className={`${job.color} border-b-3 lg:border-b-0 lg:border-r-3 border-black p-5 sm:p-6 font-mono text-sm font-bold uppercase`}
+              >
+                <p>{job.period}</p>
+                <p className="mt-1">{job.location}</p>
+                {job.type && <p className="brutal-tag bg-white mt-3">{job.type}</p>}
+              </div>
+              <div className="p-5 sm:p-6">
+                <h3 className="font-display uppercase text-xl">{job.role}</h3>
+                <p className="font-bold mt-1 mb-4">{job.company}</p>
+                <ul className="list-disc pl-5 space-y-2 font-medium leading-relaxed">
+                  {job.points.map((point) => (
+                    <li key={point} className="cursor-default">{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 /*  Skills                                                            */
 /* ------------------------------------------------------------------ */
 
 const Skills = () => {
   const [skillsRef, skillsInView] = useInView();
 
-  const skills = [
-    { name: "Python", level: 90, color: "bg-brutal-yellow" },
-    { name: "Django", level: 85, color: "bg-brutal-cyan" },
-    { name: "React", level: 90, color: "bg-brutal-pink" },
-    { name: "Next.js", level: 85, color: "bg-brutal-lime" },
-    { name: "JavaScript", level: 88, color: "bg-brutal-orange" },
-    { name: "Node.js", level: 80, color: "bg-brutal-purple" },
-    { name: "MongoDB", level: 85, color: "bg-brutal-cyan" },
-    { name: "Docker", level: 75, color: "bg-brutal-yellow" },
+  const skillGroups = [
+    {
+      name: "Programming",
+      items: ["Python", "JavaScript (ES6+)", "HTML5", "CSS3"],
+      color: "bg-brutal-yellow",
+    },
+    {
+      name: "Frontend",
+      items: ["React", "Next.js", "Bootstrap"],
+      color: "bg-brutal-pink",
+    },
+    {
+      name: "Backend & APIs",
+      items: ["Django", "Django REST Framework", "RESTful APIs"],
+      color: "bg-brutal-cyan",
+    },
+    {
+      name: "Databases",
+      items: ["PostgreSQL", "MySQL", "MongoDB"],
+      color: "bg-brutal-lime",
+    },
+    {
+      name: "DevOps & Tools",
+      items: ["Docker", "Linux", "Git", "Jira", "Trello"],
+      color: "bg-brutal-orange",
+    },
+    {
+      name: "Practices",
+      items: ["Agile/Scrum", "Mobile Development", "Government Systems Integration"],
+      color: "bg-brutal-purple",
+    },
   ];
 
   const languages = [
     { name: "Arabic", level: "Native", color: "bg-brutal-yellow" },
-    { name: "French", level: "Professional (C1)", color: "bg-brutal-cyan" },
-    { name: "English", level: "Professional (C1)", color: "bg-brutal-pink" },
-    { name: "Russian", level: "Intermediate (B2)", color: "bg-brutal-lime" },
+    { name: "French", level: "Professional", color: "bg-brutal-cyan" },
+    { name: "English", level: "Professional", color: "bg-brutal-pink" },
+    { name: "Russian", level: "Professional", color: "bg-brutal-lime" },
   ];
 
   const education = [
     {
       degree: "Master of Science",
-      school: "Software Engineering — ITMO University",
-      period: "2024 — Present",
+      school: "Computer Software Engineering — ITMO University",
+      period: "2024 — 2026",
+      note: "Russian Government Scholarship recipient",
       color: "bg-brutal-cyan",
     },
     {
-      degree: "Bachelor of IT Development",
-      school: "University of Nouakchott (ISCAE)",
-      period: "2020 — 2023",
+      degree: "Bachelor's in IT Development",
+      school: "ISCAE, Mauritania",
+      period: "2021 — 2023",
       color: "bg-brutal-pink",
     },
+  ];
+
+  const certifications = [
+    { name: "Scrum Fundamentals Certified (SFC)", issuer: "SCRUMstudy" },
+    { name: "Flexible Management", issuer: "ITMO University" },
+    { name: "Claude Code 101", issuer: "Anthropic" },
   ];
 
   return (
@@ -445,17 +577,39 @@ const Skills = () => {
               Tech Stack
             </h3>
             <div className="space-y-6">
-              {skills.map((skill, index) => (
-                <SkillBar
-                  key={skill.name}
-                  label={skill.name}
-                  level={skill.level}
-                  color={skill.color}
-                  inView={skillsInView}
-                  delay={index * 120}
-                />
+              {skillGroups.map((group) => (
+                <div key={group.name}>
+                  <h4 className="font-mono text-sm font-bold uppercase mb-3">
+                    {group.name}
+                  </h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className={`${group.color} border-3 border-black px-3 py-1.5 text-sm font-bold cursor-default`}
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
+
+            <h3 className="font-display uppercase text-2xl mt-12 mb-6 border-b-4 border-black pb-3">
+              Certifications
+            </h3>
+            <ul className="space-y-3">
+              {certifications.map((cert) => (
+                <li
+                  key={cert.name}
+                  className="bg-white border-3 border-black px-4 py-3 cursor-default"
+                >
+                  <p className="font-bold">{cert.name}</p>
+                  <p className="font-mono text-xs mt-1">{cert.issuer}</p>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Languages & Education */}
@@ -504,6 +658,7 @@ const Skills = () => {
                     <h4 className="font-display uppercase text-lg">{edu.degree}</h4>
                     <p className="font-medium text-sm">{edu.school}</p>
                     <p className="font-mono text-xs mt-1">{edu.period}</p>
+                    {edu.note && <p className="text-sm font-bold mt-2">{edu.note}</p>}
                   </div>
                 ))}
               </div>
@@ -524,23 +679,50 @@ const Work = () => {
 
   const projects = [
     {
-      title: "General Social Registry System",
+      title: "General Social Registry — Complaints Management",
       description:
-        "A comprehensive management system that improved data processing efficiency by 30%. Built with Python, Django & MongoDB.",
+        "Government complaints-management platform, with REST APIs for secure interoperability with external government systems.",
       tech: ["Python", "Next.js", "React", "MongoDB", "REST API"],
-      demo: "#",
-      github: "#",
-      company: "BTIKAR TECH",
+      company: "IBTIKAR Technologies",
       color: "bg-brutal-blue",
+    },
+    {
+      title: "PAO / PAA Platform",
+      description:
+        "Full-stack features, analytical reporting dashboards and deployment pipelines for national immunization operations.",
+      tech: ["Full-Stack", "Dashboards", "Deployment"],
+      company: "PEV Mauritania",
+      color: "bg-brutal-cyan",
+    },
+    {
+      title: "Yellow Fever Vaccination Platform",
+      description:
+        "Vaccination tracking modules, reporting dashboards and user-support workflows for the National Institute of Public Health Research.",
+      tech: ["Full-Stack", "Dashboards", "Public Health"],
+      company: "INRSP",
+      color: "bg-brutal-yellow",
+    },
+    {
+      title: "ANRPTS Website & eVisa Integration",
+      description:
+        "Official public web portal for Mauritania's population register agency, integrated with the national eVisa platform.",
+      tech: ["Web Portal", "eVisa", "Integration"],
+      company: "IBTIKAR Technologies",
+      color: "bg-brutal-purple",
+    },
+    {
+      title: "Houwiyeti",
+      description:
+        "Contributed to Mauritania's official digital identity and civil registry mobile application ecosystem.",
+      tech: ["Mobile", "Digital Identity"],
+      color: "bg-brutal-red",
     },
     {
       title: "Clinic Management System",
       description:
-        "Automated patient workflows, reducing manual processing time by 20%. Responsive design serving 100+ daily users.",
+        "Full-stack healthcare management web application serving 100+ daily users.",
       tech: ["Python", "Django", "JavaScript", "Bootstrap"],
-      demo: "#",
-      github: "#",
-      company: "SMART MS",
+      company: "SMART MS SA",
       color: "bg-brutal-lime",
     },
     {
@@ -549,7 +731,6 @@ const Work = () => {
         "A modern React-based todo application with real-time updates and a fully responsive design.",
       tech: ["React", "JavaScript", "CSS"],
       demo: "https://incomparable-stroopwafel-46884a.netlify.app/",
-      github: "#",
       color: "bg-brutal-orange",
     },
     {
@@ -558,7 +739,6 @@ const Work = () => {
         "Personal portfolio showcasing projects and skills with a bold neo-brutalist design and smooth animations.",
       tech: ["React", "Tailwind CSS", "JavaScript"],
       demo: "https://resplendent-tanuki-3de660.netlify.app/",
-      github: "#",
       color: "bg-brutal-pink",
     },
   ];
@@ -613,20 +793,16 @@ const Work = () => {
                   ))}
                 </div>
 
-                <div className="flex gap-3">
+                {project.demo && (
                   <a
                     href={project.demo}
-                    className="brutal-press flex-1 bg-black text-white border-3 border-black shadow-brutal-sm py-3 text-center font-display uppercase text-sm"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="brutal-press bg-black text-white border-3 border-black shadow-brutal-sm py-3 text-center font-display uppercase text-sm"
                   >
                     Live Demo →
                   </a>
-                  <a
-                    href={project.github}
-                    className="brutal-press bg-brutal-yellow border-3 border-black shadow-brutal-sm px-5 py-3 font-display uppercase text-sm"
-                  >
-                    Code
-                  </a>
-                </div>
+                )}
               </div>
             </article>
           ))}
@@ -681,9 +857,9 @@ const Contact = () => {
   };
 
   const info = [
-    { label: "Location", value: "Saint Petersburg, Russia", color: "bg-brutal-yellow" },
-    { label: "Email", value: "cheikhbeoumar@yandex.ru", color: "bg-brutal-cyan" },
-    { label: "Phone", value: "+7 952 286 5042", color: "bg-brutal-pink" },
+    { label: "Location", value: "Nouakchott, Mauritania", color: "bg-brutal-yellow" },
+    { label: "Email", value: "cheikhbeoumar@gmail.com", color: "bg-brutal-cyan" },
+    { label: "Phone", value: "+222 38461565", color: "bg-brutal-pink" },
   ];
 
   const inputClass =
@@ -714,7 +890,7 @@ const Contact = () => {
                 <p className="font-mono text-xs font-bold uppercase opacity-70">
                   {item.label}
                 </p>
-                <p className="font-display uppercase text-lg mt-1 break-all">
+                <p className="font-display uppercase text-sm sm:text-lg mt-1 break-all">
                   {item.value}
                 </p>
               </div>
@@ -830,7 +1006,7 @@ const Contact = () => {
 const Footer = () => (
   <footer className="bg-brutal-yellow border-t-4 border-black">
     <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p className="font-display uppercase text-lg">Cheikh Ebeoumar</p>
+      <p className="font-display uppercase text-lg">Cheikh Ebe Oumar</p>
       <p className="font-mono text-xs font-bold uppercase">
         © {new Date().getFullYear()} — Built with React &amp; Tailwind
       </p>
@@ -844,10 +1020,11 @@ const Footer = () => (
 
 function App() {
   return (
-    <div className="font-sans bg-brutal-cream text-black">
+    <div className="font-sans bg-brutal-cream text-black overflow-x-clip">
       <Navbar />
       <Home />
       <About />
+      <Experience />
       <Skills />
       <Work />
       <Contact />
