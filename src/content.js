@@ -1,5 +1,11 @@
 /* All of the site's text lives here. Edit this file to update the portfolio. */
 
+import registreSocial from "./assets/logos/registre-social.webp";
+import pev from "./assets/logos/pev.webp";
+import inrsp from "./assets/logos/inrsp.webp";
+import anrpts from "./assets/logos/anrpts.webp";
+import houwiyeti from "./assets/logos/houwiyeti.webp";
+
 export const EMAIL = "cheikhbeoumar@gmail.com";
 export const PHONE = "+222 38461565";
 export const LINKEDIN = "https://www.linkedin.com/in/cheikhebeoumar";
@@ -8,6 +14,7 @@ export const GITHUB = "https://github.com/CheikhEbeoumar";
 /*
  * `pattern` describes the project's line rosette (see Rosette.jsx).
  * Each band is [radius, amplitude, waves, envelope waves].
+ * `logo` sits in the centre, so bands stay outside radius 0.48 when there is one.
  */
 export const PROJECTS = [
   {
@@ -16,7 +23,8 @@ export const PROJECTS = [
     description:
       "A complaints-management platform for government, with REST APIs that exchange data securely with external government systems.",
     tech: ["Python", "Next.js", "React", "MongoDB", "REST API"],
-    pattern: [[0.72, 0.24, 12, 6], [0.34, 0.16, 8, 4]],
+    logo: { src: registreSocial, alt: "Registre Social" },
+    pattern: [[0.74, 0.24, 12, 6], [0.61, 0.11, 8, 4]],
   },
   {
     title: "PAO / PAA platform",
@@ -24,7 +32,8 @@ export const PROJECTS = [
     description:
       "Planning features, analytical dashboards and deployment pipelines for national immunization operations.",
     tech: ["Full-stack", "Dashboards", "Deployment"],
-    pattern: [[0.62, 0.34, 5, 10], [0.24, 0.12, 10, 5]],
+    logo: { src: pev, alt: "PEV, Programme Élargi de Vaccination" },
+    pattern: [[0.75, 0.24, 5, 10], [0.6, 0.1, 20, 5]],
   },
   {
     title: "Yellow Fever vaccination platform",
@@ -32,7 +41,8 @@ export const PROJECTS = [
     description:
       "Vaccination tracking modules, reporting dashboards and user-support workflows.",
     tech: ["Full-stack", "Dashboards", "Public health"],
-    pattern: [[0.78, 0.18, 24, 8], [0.46, 0.2, 8, 8], [0.18, 0.08, 6, 3]],
+    logo: { src: inrsp, alt: "INRSP" },
+    pattern: [[0.83, 0.15, 24, 8], [0.63, 0.13, 8, 8]],
   },
   {
     title: "ANRPTS website and eVisa",
@@ -40,7 +50,8 @@ export const PROJECTS = [
     description:
       "The official public portal of Mauritania's population register agency, integrated with the national eVisa platform.",
     tech: ["Web portal", "eVisa", "Integration"],
-    pattern: [[0.56, 0.4, 3, 9], [0.56, 0.18, 18, 9]],
+    logo: { src: anrpts, alt: "Seal of Mauritania, used by ANRPTS" },
+    pattern: [[0.74, 0.25, 3, 9], [0.62, 0.12, 18, 9]],
   },
   {
     title: "Houwiyeti",
@@ -48,7 +59,8 @@ export const PROJECTS = [
     description:
       "Contributed to Mauritania's official digital identity and civil registry mobile application ecosystem.",
     tech: ["Mobile", "Digital identity"],
-    pattern: [[0.82, 0.13, 30, 5], [0.6, 0.13, 20, 5], [0.38, 0.13, 10, 5]],
+    logo: { src: houwiyeti, alt: "Houwiyeti" },
+    pattern: [[0.87, 0.11, 30, 5], [0.73, 0.11, 20, 5], [0.59, 0.09, 10, 5]],
   },
   {
     title: "Clinic management system",

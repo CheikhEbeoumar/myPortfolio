@@ -199,6 +199,17 @@ const Work = () => {
           <div className="hidden lg:block">
             <div className="sticky top-[calc(50vh-14rem)]">
               <Rosette pattern={PROJECTS[active].pattern} colors={WORK_COLORS} />
+              {PROJECTS.map(
+                ({ title, logo }, i) =>
+                  logo && (
+                    <img
+                      key={title}
+                      src={logo.src}
+                      alt={active === i ? logo.alt : ""}
+                      className={`project-logo ${active === i ? "is-shown" : ""}`}
+                    />
+                  )
+              )}
             </div>
           </div>
 
@@ -211,8 +222,15 @@ const Work = () => {
                   active === i ? "is-active" : ""
                 }`}
               >
-                <div className="mb-6 w-36 lg:hidden">
+                <div className="relative mb-6 w-52 lg:hidden">
                   <Rosette pattern={project.pattern} colors={WORK_COLORS} />
+                  {project.logo && (
+                    <img
+                      src={project.logo.src}
+                      alt={project.logo.alt}
+                      className="project-logo is-shown"
+                    />
+                  )}
                 </div>
                 <h3 className="project-title">{project.title}</h3>
                 <p className="mt-2 font-bold text-green">{project.client}</p>
