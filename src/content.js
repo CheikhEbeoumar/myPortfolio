@@ -11,10 +11,14 @@ export const PHONE = "+222 38461565";
 export const LINKEDIN = "https://www.linkedin.com/in/cheikhebeoumar";
 export const GITHUB = "https://github.com/CheikhEbeoumar";
 
-/* `tint` is the colour behind the logo; `size` is small (a third of the row), half or wide. */
+/* `short` is the icon label; `job` is the matching entry in EXPERIENCE (0 is the first).
+   `tint` is the colour behind the logo; `size` is small (a third of the row), half or wide. */
 export const PROJECTS = [
   {
+    id: "registry",
+    short: "Registry",
     title: "General Social Registry",
+    job: 3,
     client: "IBTIKAR Technologies",
     description:
       "A complaints-management platform for government, with REST APIs that exchange data securely with external government systems.",
@@ -24,7 +28,10 @@ export const PROJECTS = [
     size: "wide",
   },
   {
+    id: "pao",
+    short: "PAO / PAA",
     title: "PAO / PAA platform",
+    job: 0,
     client: "PEV Mauritania, Expanded Programme on Immunization",
     description:
       "Planning features, analytical dashboards and deployment pipelines for national immunization operations.",
@@ -34,7 +41,10 @@ export const PROJECTS = [
     size: "small",
   },
   {
+    id: "yellowfever",
+    short: "Yellow Fever",
     title: "Yellow Fever vaccination platform",
+    job: 1,
     client: "INRSP, National Institute of Public Health Research",
     description:
       "Vaccination tracking modules, reporting dashboards and user-support workflows.",
@@ -44,7 +54,11 @@ export const PROJECTS = [
     size: "small",
   },
   {
+    id: "anrpts",
+    short: "ANRPTS",
     title: "ANRPTS website and eVisa",
+    job: 2,
+    link: { href: "https://anrpts.gov.mr", label: "Visit the website" },
     client: "IBTIKAR Technologies",
     description:
       "The official public portal of Mauritania's population register agency, integrated with the national eVisa platform.",
@@ -54,7 +68,10 @@ export const PROJECTS = [
     size: "wide",
   },
   {
+    id: "houwiyeti",
+    short: "Houwiyeti",
     title: "Houwiyeti",
+    link: { href: "https://play.google.com/store/apps/details?id=com.anrpts.houwiyeti", label: "See it on Google Play" },
     client: "Digital identity and civil registry mobile app",
     description:
       "Contributed to Mauritania's official digital identity and civil registry mobile application ecosystem.",
@@ -64,7 +81,10 @@ export const PROJECTS = [
     size: "half",
   },
   {
+    id: "clinic",
+    short: "Clinic",
     title: "Clinic management system",
+    job: 4,
     client: "SMART MS SA",
     description:
       "A full-stack healthcare management application serving more than 100 users a day.",
@@ -73,8 +93,6 @@ export const PROJECTS = [
     size: "half",
   },
 ];
-
-export const TODO_DEMO = "https://incomparable-stroopwafel-46884a.netlify.app/";
 
 export const EXPERIENCE = [
   {

@@ -1,0 +1,148 @@
+/* Wallpaper */
+.sky .dune {
+  transform: translateX(calc(var(--px, 0) * var(--depth) * -1px));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sky path,
+.sky stop {
+  transition: fill 1s ease, stop-color 1s ease;
+}
+.star {
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+/* Icons and dock */
+.desktop-item {
+  width: 7rem;
+}
+@media (max-width: 767px) {
+  .desktop-item { width: 100%; }
+}
+.icon-label {
+  background: rgb(13 21 17 / 0.6);
+}
+.icon {
+  transition: translate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@media (hover: hover) {
+  .dock-item:hover .icon { translate: 0 -8px; scale: 1.12; }
+  .desktop-item:hover .icon { scale: 1.08; }
+}
+.dock-item:active .icon,
+.desktop-item:active .icon {
+  scale: 0.92;
+}
+.dock {
+  background: rgb(13 21 17 / 0.8);
+  animation: dock-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.arrive {
+  animation: arrive 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 100ms);
+}
+.home-clock {
+  text-shadow: 0 1px 14px rgb(13 21 17 / 0.55);
+}
+.desktop :focus-visible {
+  outline: 3px solid theme("colors.gold");
+  outline-offset: 2px;
+}
+.window:focus-visible {
+  outline: none;
+}
+
+/* Windows */
+.window {
+  background: #fff;
+  color: theme("colors.ink");
+  box-shadow: 0 10px 30px -12px rgb(6 12 9 / 0.5);
+  transition: box-shadow 0.25s ease;
+}
+.window.is-focused {
+  box-shadow: 0 30px 70px -18px rgb(6 12 9 / 0.7);
+}
+.window-bar {
+  background: theme("colors.page");
+  color: theme("colors.muted");
+}
+.window.is-focused .window-bar {
+  color: theme("colors.ink");
+}
+.window :focus-visible {
+  outline-color: theme("colors.green");
+}
+.window-control:hover {
+  background: rgb(13 21 17 / 0.1);
+}
+.window-control.is-close:hover {
+  background: #c62f2f;
+  color: #fff;
+}
+.window.is-dark,
+.window.is-dark .window-bar {
+  background: theme("colors.ink");
+  color: #b9cfc4;
+}
+.window.is-dark .window-bar {
+  background: #1b2721;
+}
+.window.is-dark .window-control:not(.is-close):hover {
+  background: rgb(255 255 255 / 0.15);
+}
+.window-logo {
+  animation: arrive 0.6s 0.15s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.swap {
+  animation: swap 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.menu {
+  transform-origin: top right;
+  animation: menu 0.2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.terminal {
+  font: 500 0.9rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal input {
+  font-size: max(0.9rem, 1em);
+  caret-color: theme("colors.gold");
+}
+.terminal .prompt {
+  color: #7be0b2;
+}
+@media (max-width: 767px) {
+  .terminal input { font-size: 1rem; }
+}
+
+/* Start-up */
+.boot-name {
+  animation: widen 1.3s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.boot-bar {
+  transform-origin: left;
+  animation: load 1.6s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.25; }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: scale(0.5); }
+}
+@keyframes dock-in {
+  from { opacity: 0; margin-bottom: -6rem; }
+}
+@keyframes swap {
+  from { opacity: 0; transform: translateX(14px); }
+}
+@keyframes menu {
+  from { opacity: 0; transform: scale(0.9); }
+}
+@keyframes widen {
+  from { font-stretch: 75%; opacity: 0; }
+  to { font-stretch: 125%; opacity: 1; }
+}
+@keyframes load {
+  from { transform: scaleX(0); }
+}
