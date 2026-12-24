@@ -11,11 +11,7 @@ export const PHONE = "+222 38461565";
 export const LINKEDIN = "https://www.linkedin.com/in/cheikhebeoumar";
 export const GITHUB = "https://github.com/CheikhEbeoumar";
 
-/*
- * `pattern` describes the project's line rosette (see Rosette.jsx).
- * Each band is [radius, amplitude, waves, envelope waves].
- * `logo` sits in the centre, so bands stay outside radius 0.48 when there is one.
- */
+/* `tint` is the colour behind the logo; `size` is small (a third of the row), half or wide. */
 export const PROJECTS = [
   {
     title: "General Social Registry",
@@ -24,7 +20,8 @@ export const PROJECTS = [
       "A complaints-management platform for government, with REST APIs that exchange data securely with external government systems.",
     tech: ["Python", "Next.js", "React", "MongoDB", "REST API"],
     logo: { src: registreSocial, alt: "Registre Social" },
-    pattern: [[0.74, 0.24, 12, 6], [0.61, 0.11, 8, 4]],
+    tint: "#FFF4B8",
+    size: "wide",
   },
   {
     title: "PAO / PAA platform",
@@ -33,7 +30,8 @@ export const PROJECTS = [
       "Planning features, analytical dashboards and deployment pipelines for national immunization operations.",
     tech: ["Full-stack", "Dashboards", "Deployment"],
     logo: { src: pev, alt: "PEV, Programme Élargi de Vaccination" },
-    pattern: [[0.75, 0.24, 5, 10], [0.6, 0.1, 20, 5]],
+    tint: "#DDF3D6",
+    size: "small",
   },
   {
     title: "Yellow Fever vaccination platform",
@@ -42,7 +40,8 @@ export const PROJECTS = [
       "Vaccination tracking modules, reporting dashboards and user-support workflows.",
     tech: ["Full-stack", "Dashboards", "Public health"],
     logo: { src: inrsp, alt: "INRSP" },
-    pattern: [[0.83, 0.15, 24, 8], [0.63, 0.13, 8, 8]],
+    tint: "#E6F2D9",
+    size: "small",
   },
   {
     title: "ANRPTS website and eVisa",
@@ -51,7 +50,8 @@ export const PROJECTS = [
       "The official public portal of Mauritania's population register agency, integrated with the national eVisa platform.",
     tech: ["Web portal", "eVisa", "Integration"],
     logo: { src: anrpts, alt: "Seal of Mauritania, used by ANRPTS" },
-    pattern: [[0.74, 0.25, 3, 9], [0.62, 0.12, 18, 9]],
+    tint: "#FCE3DC",
+    size: "wide",
   },
   {
     title: "Houwiyeti",
@@ -60,7 +60,8 @@ export const PROJECTS = [
       "Contributed to Mauritania's official digital identity and civil registry mobile application ecosystem.",
     tech: ["Mobile", "Digital identity"],
     logo: { src: houwiyeti, alt: "Houwiyeti" },
-    pattern: [[0.87, 0.11, 30, 5], [0.73, 0.11, 20, 5], [0.59, 0.09, 10, 5]],
+    tint: "#D6F5E3",
+    size: "half",
   },
   {
     title: "Clinic management system",
@@ -68,7 +69,8 @@ export const PROJECTS = [
     description:
       "A full-stack healthcare management application serving more than 100 users a day.",
     tech: ["Python", "Django", "JavaScript", "Bootstrap"],
-    pattern: [[0.66, 0.3, 4, 8], [0.28, 0.18, 4, 2]],
+    tint: "#DDE9FA",
+    size: "half",
   },
 ];
 
@@ -77,6 +79,7 @@ export const TODO_DEMO = "https://incomparable-stroopwafel-46884a.netlify.app/";
 export const EXPERIENCE = [
   {
     role: "Software Engineer & IT Project Manager",
+    logo: pev,
     company: "PEV Mauritania, Expanded Programme on Immunization",
     period: "Jan 2025 to Mar 2025",
     place: "Nouakchott, contract",
@@ -89,6 +92,7 @@ export const EXPERIENCE = [
   },
   {
     role: "Software Engineer & IT Project Manager",
+    logo: inrsp,
     company: "INRSP, National Institute of Public Health Research",
     period: "Aug 2024 to Jan 2025",
     place: "Nouakchott, contract",
@@ -155,6 +159,13 @@ export const CERTIFICATIONS = [
   { title: "Scrum Fundamentals Certified (SFC)", detail: "SCRUMstudy" },
   { title: "Flexible Management", detail: "ITMO University" },
   { title: "Claude Code 101", detail: "Anthropic" },
+];
+
+export const GREETINGS = [
+  ["Hello", "en"],
+  ["مرحبا", "ar"],
+  ["Bonjour", "fr"],
+  ["Привет", "ru"],
 ];
 
 export const LANGUAGES = [

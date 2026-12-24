@@ -1,17 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ["./src/App.js"],
   theme: {
     extend: {
       fontFamily: {
         sans: ['"Mona Sans Variable"', "system-ui", "sans-serif"],
       },
       colors: {
-        green: "#00523B",
-        gold: "#F5B800",
-        red: "#D01C1F",
-        paper: "#EDF3EE",
-        ink: "#04261B",
+        page: "#EFF2F0",
+        ink: "#0D1511",
+        muted: "#56615B",
+        green: "#00694B",
+        mint: "#D9EFE4",
+        gold: "#F9C52B",
       },
     },
   },
