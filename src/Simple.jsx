@@ -12,7 +12,6 @@ import {
   PHONE,
   PROJECTS,
   SKILLS,
-  TODO_DEMO,
 } from "./content";
 
 const SECTIONS = [
@@ -310,17 +309,6 @@ const Work = () => (
         </Card>
       ))}
     </ul>
-    <p className="mt-5 px-1 text-muted">
-      I also built a small to-do app in React.{" "}
-      <a
-        href={TODO_DEMO}
-        target="_blank"
-        rel="noreferrer"
-        className="font-semibold text-green underline underline-offset-4"
-      >
-        Open the to-do app
-      </a>
-    </p>
   </section>
 );
 

@@ -94,8 +94,6 @@ export const PROJECTS = [
   },
 ];
 
-export const TODO_DEMO = "https://incomparable-stroopwafel-46884a.netlify.app/";
-
 export const EXPERIENCE = [
   {
     role: "Software Engineer & IT Project Manager",
